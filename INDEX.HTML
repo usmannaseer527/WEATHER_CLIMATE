@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroSky // Weather Intelligence Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-clear-day">
+
+    <div class="ambient-glow">
+        <div class="glow-sphere sphere-1"></div>
+        <div class="glow-sphere sphere-2"></div>
+    </div>
+
+    <div class="dashboard-wrapper">
+        
+        <aside class="side-panel">
+            <div class="brand-header">
+                <i class="fa-solid fa-wand-magic-sparkles brand-logo"></i>
+                <h2>AeroSky <span>Pro</span></h2>
+            </div>
+
+            <div class="search-block">
+                <div class="search-input-wrapper" id="search-input-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="target-city" placeholder="Search location..." autocomplete="off">
+                </div>
+                <button id="geo-locator" title="Use current location"><i class="fa-solid fa-location-arrow"></i></button>
+            </div>
+
+            <div class="status-alert" id="status-alert">Invalid city sequence. Check typography.</div>
+
+            <div class="metric-profile" id="metric-profile">
+                <div class="profile-header">
+                    <h1 id="display-city">London</h1>
+                    <p id="display-date">Wednesday, June 3</p>
+                </div>
+                
+                <div class="profile-display">
+                    <h2 id="display-temp">18°</h2>
+                    <img id="display-icon" src="//cdn.weatherapi.com/weather/64x64/day/116.png" alt="Weather condition">
+                </div>
+
+                <div class="condition-badge" id="display-condition">Partly Cloudy</div>
+                
+                <div class="divider"></div>
+
+                <div class="spec-matrix">
+                    <div class="spec-tile">
+                        <span class="tile-label"><i class="fa-solid fa-droplet"></i> Humidity</span>
+                        <h4 id="spec-humidity">64%</h4>
+                    </div>
+                    <div class="spec-tile">
+                        <span class="tile-label"><i class="fa-solid fa-wind"></i> Wind Flow</span>
+                        <h4 id="spec-wind">12 km/h</h4>
+                    </div>
+                    <div class="spec-tile">
+                        <span class="tile-label"><i class="fa-solid fa-circle-radiation"></i> UV Index</span>
+                        <h4 id="spec-uv">3 (Mod)</h4>
+                    </div>
+                    <div class="spec-tile">
+                        <span class="tile-label"><i class="fa-solid fa-shield-virus"></i> Air Quality</span>
+                        <h4 id="spec-aqi">Good</h4>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content-panel">
+            
+            <section class="analytics-segment">
+                <div class="segment-header">
+                    <div class="tab-switcher">
+                        <button class="tab-btn active" data-target="hourly-panel">Hourly Timeline</button>
+                        <button class="tab-btn" data-target="climate-panel">Climate Analytics</button>
+                    </div>
+                    <span class="live-ticker"><span class="pulse-dot"></span> System Live</span>
+                </div>
+
+                <div class="tab-contents">
+                    <div class="tab-pane active" id="hourly-panel">
+                        <div class="hourly-slider" id="hourly-slider">
+                            </div>
+                    </div>
+                    
+                    <div class="tab-pane" id="climate-panel">
+                        <div class="climate-grid">
+                            <div class="climate-card">
+                                <h5><i class="fa-solid fa-compress"></i> Barometric Pressure</h5>
+                                <p id="chem-pressure">1014 hPa</p>
+                            </div>
+                            <div class="climate-card">
+                                <h5><i class="fa-solid fa-eye"></i> Horizon Visibility</h5>
+                                <p id="chem-visibility">10 km</p>
+                            </div>
+                            <div class="climate-card">
+                                <h5><i class="fa-solid fa-cloud-showers-water"></i> Rain Probability</h5>
+                                <p id="chem-rain">12%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="forecast-segment">
+                <h3 class="section-headline">7-Day Macro Forecast <span class="sub-alert">// Select node for hourly breakdown</span></h3>
+                <div class="forecast-timeline" id="forecast-timeline">
+                    </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
